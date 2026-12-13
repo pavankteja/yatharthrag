@@ -1,0 +1,20 @@
+{
+  "staff": {
+    "role": "staff",
+    "salt": "55cb7fe4bf193df757431a231988b1f7",
+    "hash": "bbb9a5499fa218218f7e1ea900d38f16aef5c858b77a7f279e1dee801658bc55",
+    "iterations": 200000
+  },
+  "compliance": {
+    "role": "compliance",
+    "salt": "df41a7f694a0f3c06407deab082b9976",
+    "hash": "21b48683c1b447a282728d34c7cd85583a1b532c5973afbd33e9d6d988592e49",
+    "iterations": 200000
+  },
+  "customer": {
+    "role": "customer",
+    "salt": "e7b4aced83e04c383de06fcd7f6d46e3",
+    "hash": "c7db801658656270be0dc34991d00bfee6743c032c77f3021b596beceb342023",
+    "iterations": 200000
+  }
+}

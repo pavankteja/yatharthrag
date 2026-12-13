@@ -1,0 +1,26 @@
+# secrets
+.env
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+# build / runtime artifacts
+index/
+models/
+logs/
+*.sqlite
+# node
+node_modules/
+dist/
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# local tool workspaces
+.superpowers/
+
+# eval caches (answers, judge)
+eval/.cache/

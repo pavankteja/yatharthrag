@@ -1,0 +1,9 @@
+{
+ "mode": "hybrid_rerank",
+ "hit@5": 0.9714,
+ "tolerance": 0.05,
+ "n": 35,
+ "from": "eval/results/latest-retrieval.json",
+ "run_at": "2026-12-06T17:17:05+00:00",
+ "git_commit": "d810ec2"
+}

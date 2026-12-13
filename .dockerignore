@@ -1,0 +1,16 @@
+.venv
+**/node_modules
+index/
+logs/
+.env
+.superpowers
+eval/.cache
+web/dist
+web/tsconfig.tsbuildinfo
+.git
+.github
+__pycache__
+**/__pycache__
+.pytest_cache
+*.pyc
+docs/screenshots

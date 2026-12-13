@@ -1,0 +1,122 @@
+{
+ "tau": 0.004174,
+ "rule": "0.5 * min answerable dev top score",
+ "tuned_on": "eval/dev.jsonl",
+ "n": 10,
+ "objective": 0.0,
+ "refused_dev_unanswerable": 0,
+ "sweep": [
+  {
+   "tau": 0.004174,
+   "refused_unanswerable": 0,
+   "refused_answerable": 0,
+   "objective": 0.0
+  },
+  {
+   "tau": 0.019196,
+   "refused_unanswerable": 0,
+   "refused_answerable": 1,
+   "objective": -0.2
+  },
+  {
+   "tau": 0.033755,
+   "refused_unanswerable": 1,
+   "refused_answerable": 1,
+   "objective": 0.0
+  },
+  {
+   "tau": 0.045092,
+   "refused_unanswerable": 1,
+   "refused_answerable": 2,
+   "objective": -0.2
+  },
+  {
+   "tau": 0.058567,
+   "refused_unanswerable": 2,
+   "refused_answerable": 2,
+   "objective": 0.0
+  },
+  {
+   "tau": 0.143559,
+   "refused_unanswerable": 3,
+   "refused_answerable": 2,
+   "objective": 0.2
+  },
+  {
+   "tau": 0.262649,
+   "refused_unanswerable": 4,
+   "refused_answerable": 2,
+   "objective": 0.4
+  },
+  {
+   "tau": 0.540455,
+   "refused_unanswerable": 5,
+   "refused_answerable": 2,
+   "objective": 0.6
+  },
+  {
+   "tau": 0.836826,
+   "refused_unanswerable": 5,
+   "refused_answerable": 3,
+   "objective": 0.4
+  },
+  {
+   "tau": 0.925454,
+   "refused_unanswerable": 5,
+   "refused_answerable": 4,
+   "objective": 0.2
+  }
+ ],
+ "scores": [
+  {
+   "id": "d01",
+   "type": "answerable",
+   "top_score": 0.008348
+  },
+  {
+   "id": "d10",
+   "type": "unanswerable",
+   "top_score": 0.030043
+  },
+  {
+   "id": "d04",
+   "type": "answerable",
+   "top_score": 0.037468
+  },
+  {
+   "id": "d09",
+   "type": "unanswerable",
+   "top_score": 0.052716
+  },
+  {
+   "id": "d06",
+   "type": "unanswerable",
+   "top_score": 0.064418
+  },
+  {
+   "id": "d08",
+   "type": "unanswerable",
+   "top_score": 0.2227
+  },
+  {
+   "id": "d07",
+   "type": "unanswerable",
+   "top_score": 0.302597
+  },
+  {
+   "id": "d05",
+   "type": "answerable",
+   "top_score": 0.778312
+  },
+  {
+   "id": "d03",
+   "type": "answerable",
+   "top_score": 0.89534
+  },
+  {
+   "id": "d02",
+   "type": "answerable",
+   "top_score": 0.955569
+  }
+ ]
+}

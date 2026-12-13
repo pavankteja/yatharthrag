@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!-- Source of docs/architecture.png. Render: uv run --with playwright python docs/architecture/render.py -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>YatharthRAG architecture</title>
+<style>
+  @font-face { font-family: Virgil; src: url("https://unpkg.com/@excalidraw/excalidraw@0.17.6/dist/excalidraw-assets/Virgil.woff2") format("woff2"); }
+  html, body { margin: 0; background: #fff; }
+  svg { display: block; font-family: Virgil, "Ink Free", "Comic Sans MS", cursive; }
+  .t { font-size: 25px; fill: #1e1e1e; text-anchor: middle; }
+  .s { font-size: 17px; fill: #6b6b6b; text-anchor: middle; }
+  .l { font-size: 17px; fill: #6b6b6b; }
+  .faint .t { fill: #8a8a8a; }
+</style>
+</head>
+<body>
+<svg id="d" width="1420" height="740" viewBox="0 0 1420 740" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+// Hand-drawn look: every line is drawn twice with a little seeded jitter.
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) - 0.5;
+const svg = document.getElementById("d");
+const NS = "http://www.w3.org/2000/svg";
+const add = (tag, attrs, text) => {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  svg.appendChild(e); return e;
+};
+function sketchLine(x1, y1, x2, y2, o = {}) {
+  const passes = o.dash ? 1 : 2;
+  for (let i = 0; i < passes; i++) {
+    const j = 1.6, mx = (x1 + x2) / 2 + rnd() * j * 2, my = (y1 + y2) / 2 + rnd() * j * 2;
+    add("path", {
+      d: `M${x1 + rnd() * j} ${y1 + rnd() * j} Q${mx} ${my} ${x2 + rnd() * j} ${y2 + rnd() * j}`,
+      fill: "none", stroke: o.color || "#1e1e1e", "stroke-width": o.w || 1.6,
+      "stroke-linecap": "round", ...(o.dash ? { "stroke-dasharray": o.dash } : {}),
+    });
+  }
+}
+function rect(x, y, w, h, o = {}) {
+  sketchLine(x, y, x + w, y, o); sketchLine(x + w, y, x + w, y + h, o);
+  sketchLine(x + w, y + h, x, y + h, o); sketchLine(x, y + h, x, y, o);
+}
+function arrow(x1, y1, x2, y2, o = {}) {
+  sketchLine(x1, y1, x2, y2, o);
+  const a = Math.atan2(y2 - y1, x2 - x1), L = 12;
+  for (const s of [-1, 1]) sketchLine(x2, y2, x2 - L * Math.cos(a + s * 0.45), y2 - L * Math.sin(a + s * 0.45), { ...o, dash: null });
+}
+function box(x, y, w, h, title, lines, o = {}) {
+  rect(x, y, w, h, o);
+  const g = o.faint ? "faint" : "";
+  const top = y + h / 2 - (lines.length * 21) / 2 + 2;
+  add("text", { x: x + w / 2, y: top, class: "t " + g }, title);
+  lines.forEach((ln, i) => add("text", { x: x + w / 2, y: top + 30 + i * 21, class: "s" }, ln));
+}
+
+add("text", { x: 40, y: 62, style: "font-size:38px;fill:#1e1e1e" }, "YatharthRAG components");
+
+// Browser
+box(40, 255, 200, 125, "Browser", ["React + TypeScript", "phone and desktop", "static site"], { w: 2.4 });
+add("text", { x: 140, y: 410, class: "s" }, "HTTPS, SSE stream");
+arrow(242, 318, 296, 318); arrow(296, 318, 242, 318);
+
+// API container
+rect(300, 115, 760, 430, { dash: "9 7", w: 1.8 });
+add("text", { x: 322, y: 150, style: "font-size:21px;fill:#1e1e1e" }, "FastAPI service in one Docker container, CPU only");
+const cols = [320, 567, 814], rows = [172, 296, 420], BW = 225, BH = 104;
+const cells = [
+  ["Auth", ["JWT roles: staff,", "compliance, customer"]],
+  ["Guards", ["PII masking", "injection rules"]],
+  ["Retriever", ["BM25 + Chroma dense", "RRF, role filter"]],
+  ["Re-ranker", ["bge-reranker-base", "cross-encoder"]],
+  ["Generator", ["prompt with top 5", "citation check"]],
+  ["Page viewer", ["PyMuPDF renders the", "cited paragraph"]],
+  ["Audit log", ["SQLite, hashed", "question + outcome"]],
+  ["Index", ["528 chunks, 12 docs", "bge-small vectors"]],
+  ["Eval API", ["serves recorded", "eval results"]],
+];
+cells.forEach(([t, l], i) => box(cols[i % 3], rows[Math.floor(i / 3)], BW, BH, t, l));
+
+// LLM backends
+box(1120, 165, 260, 125, "Groq API", ["qwen3.8-27b answers", "fallback models", "key rotation"], { w: 2.4 });
+arrow(1062, 225, 1116, 225);
+add("text", { x: 1088, y: 330, class: "s" }, "or");
+box(1120, 360, 260, 110, "Ollama", ["qwen2.5:3b on-prem", "no external calls"], { dash: "8 6", color: "#9a9a9a", faint: true });
+arrow(1062, 415, 1116, 415, { dash: "8 6", color: "#9a9a9a" });
+
+// Offline jobs
+add("text", { x: 40, y: 662, style: "font-size:24px;fill:#6b6b6b" }, "offline jobs");
+box(320, 610, BW, 104, "GitHub Actions", ["tests, retrieval eval", "hit@5 regression gate"]);
+box(567, 610, BW, 104, "Ingest", ["RBI PDFs + SBI pages", "parse, chunk, embed"]);
+box(814, 610, BW, 104, "Eval runner", ["50 golden questions", "through the full pipeline"]);
+box(1120, 610, 260, 104, "LLM judge", ["gpt-oss-120b on Groq", "faithfulness, correctness"]);
+arrow(679, 606, 679, 528, { dash: "7 6", color: "#8a8a8a" });
+add("text", { x: 692, y: 575, class: "l" }, "builds");
+arrow(926, 606, 926, 528, { dash: "7 6", color: "#8a8a8a" });
+add("text", { x: 939, y: 575, class: "l" }, "writes results");
+arrow(1041, 662, 1116, 662, { dash: "7 6", color: "#8a8a8a" });
+add("text", { x: 1078, y: 650, class: "s" }, "scores");
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+# docker compose up --build            -> UI on http://localhost:8080 (hosted Groq model, needs GROQ_API_KEY in .env)
+# docker compose --profile onprem up   -> also starts Ollama and points the api at it (no external LLM calls)
+#
+# On-prem model: after the first `up`, pull the model into the ollama volume once:
+#   docker compose --profile onprem exec ollama ollama pull qwen2.5:3b
+# Then choose "on-prem" in the UI model switch.
+services:
+  api:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    # YATHARTHRAG_ENV is intentionally unset: set YATHARTHRAG_ENV=production (and a real JWT_SECRET) for any shared deployment.
+    environment:
+      YATHARTHRAG_ENV: ${YATHARTHRAG_ENV:-}
+      # Points the "on-prem" model at the ollama service. The host only resolves when the onprem profile is up;
+      # without it, choosing on-prem returns a clear 503 naming the ollama backend. (Not named OLLAMA_HOST so
+      # a local-dev value in .env cannot leak into compose interpolation.)
+      OLLAMA_HOST: ${COMPOSE_OLLAMA_HOST:-http://ollama:11434}
+    expose:
+      - "8000"          # internal only; the web service proxies /v1/
+    restart: unless-stopped
+
+  web:
+    build: ./web
+    ports:
+      - "8080:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  ollama:
+    profiles: ["onprem"]
+    image: ollama/ollama:latest
+    volumes:
+      - ollama:/root/.ollama
+    # Optional NVIDIA GPU (needs the NVIDIA container toolkit). Uncomment to use it:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+    restart: unless-stopped
+
+volumes:
+  ollama:

@@ -1,0 +1,110 @@
+[
+  {
+    "doc_id": "kyc",
+    "title": "Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025",
+    "collection": "regulatory",
+    "path": "data/raw/rbi/kyc.pdf",
+    "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/169MD.PDF",
+    "version_date": "Updated as on 27 Nov 2026",
+    "fetched": "6 Dec 2026"
+  },
+  {
+    "doc_id": "fraud_risk_management",
+    "title": "Reserve Bank of India (Commercial Banks – Fraud Risk Management) Directions, 2026",
+    "collection": "regulatory",
+    "path": "data/raw/rbi/fraud_risk_management.pdf",
+    "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/412MD5B6CA712E156413BACDEA9DD5CF5D1EF.PDF",
+    "version_date": "31 Jul 2026",
+    "fetched": "6 Dec 2026"
+  },
+  {
+    "doc_id": "cybersecurity_it",
+    "title": "Reserve Bank of India (Commercial Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026",
+    "collection": "regulatory",
+    "path": "data/raw/rbi/cybersecurity_it.pdf",
+    "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/410MD1C1DD4C43C9C49ED9033D64902636D9C.PDF",
+    "version_date": "Updated as on 1 Oct 2026",
+    "fetched": "6 Dec 2026"
+  },
+  {
+    "doc_id": "responsible_business_conduct",
+    "title": "Reserve Bank of India (Commercial Banks – Responsible Business Conduct) Directions, 2025",
+    "collection": "regulatory",
+    "path": "data/raw/rbi/responsible_business_conduct.pdf",
+    "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/170MD.PDF",
+    "version_date": "Updated as on 1 Oct 2026",
+    "fetched": "6 Dec 2026"
+  },
+  {
+    "doc_id": "credit_facilities",
+    "title": "Reserve Bank of India (Commercial Banks – Credit Facilities) Directions, 2025",
+    "collection": "regulatory",
+    "path": "data/raw/rbi/credit_facilities.pdf",
+    "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/154MD.PDF",
+    "version_date": "Updated as on 1 Oct 2026",
+    "fetched": "6 Dec 2026"
+  },
+  {
+    "doc_id": "interest_rates_advances",
+    "title": "Reserve Bank of India (Commercial Banks – Interest Rates on Advances) Directions, 2025",
+    "collection": "regulatory",
+    "path": "data/raw/rbi/interest_rates_advances.pdf",
+    "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/161MD.PDF",
+    "version_date": "2025",
+    "fetched": "6 Dec 2026"
+  },
+  {
+    "doc_id": "interest_rate_deposits",
+    "title": "Reserve Bank of India (Commercial Banks – Interest Rate on Deposits) Directions, 2025",
+    "collection": "regulatory",
+    "path": "data/raw/rbi/interest_rate_deposits.pdf",
+    "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/153MD.PDF",
+    "version_date": "Updated as on 1 Oct 2026",
+    "fetched": "6 Dec 2026"
+  },
+  {
+    "doc_id": "cards",
+    "title": "Reserve Bank of India (Commercial Banks – Credit Cards and Debit Cards: Issuance and Conduct) Directions, 2025",
+    "collection": "regulatory",
+    "path": "data/raw/rbi/cards.pdf",
+    "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/155MD.PDF",
+    "version_date": "Updated as on 1 Oct 2026",
+    "fetched": "6 Dec 2026"
+  },
+  {
+    "doc_id": "internal_ombudsman",
+    "title": "Reserve Bank of India (Commercial Banks – Internal Ombudsman) Directions, 2026",
+    "collection": "regulatory",
+    "path": "data/raw/rbi/internal_ombudsman.pdf",
+    "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/380MD14012026DAD56B73DC944F02AEA4530EC779AD7F.PDF",
+    "version_date": "2026",
+    "fetched": "6 Dec 2026"
+  },
+  {
+    "doc_id": "sbi_home_loan_faq",
+    "title": "SBI Home Loans: Frequently Asked Questions",
+    "collection": "public",
+    "path": "data/raw/sbi/home_loan_faq.html",
+    "url": "https://homeloans.sbi.bank.in/faq",
+    "version_date": null,
+    "fetched": "6 Dec 2026"
+  },
+  {
+    "doc_id": "sbi_savings_terms",
+    "title": "SBI: General terms and conditions of service, Savings Bank Account",
+    "collection": "public",
+    "path": "data/raw/sbi/savings_account_terms.html",
+    "url": "https://sbi.bank.in/web/customer-care/general-terms-and-conditions-of-service/savings-bank-account",
+    "version_date": null,
+    "fetched": "6 Dec 2026"
+  },
+  {
+    "doc_id": "sbi_bsbd_charges",
+    "title": "SBI: Charges for Basic Savings Bank Deposit Account, Branch Channel (effective 1 Oct 2026)",
+    "collection": "public",
+    "path": "data/raw/sbi/bsbd_charges_2026.pdf",
+    "url": "https://sbi.bank.in/documents/16012/22770835/13082026_Charges+for+Basic+Savings+Deposit+Account+-+Branch+Channel+effective+form+01.10.2026.pdf",
+    "version_date": "effective 1 Oct 2026",
+    "fetched": "6 Dec 2026"
+  }
+]

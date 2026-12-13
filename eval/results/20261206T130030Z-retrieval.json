@@ -1,0 +1,432 @@
+{
+ "run_at": "2026-12-06T13:00:30+00:00",
+ "git_commit": "c79ac04+dirty",
+ "set": "golden",
+ "tau": 0.004174,
+ "n": 50,
+ "index_manifest_built_at": "2026-12-06T12:27:01.653461+00:00",
+ "chunk_tokens": 500,
+ "ablation": {
+  "dense": {
+   "hit@5": 0.8857,
+   "mrr@10": 0.7988,
+   "all_gold@5": 0.7143,
+   "n": 35,
+   "items_without_gold_chunk": [],
+   "ms_per_query": 26.0
+  },
+  "bm25": {
+   "hit@5": 0.8286,
+   "mrr@10": 0.6583,
+   "all_gold@5": 0.7429,
+   "n": 35,
+   "items_without_gold_chunk": [],
+   "ms_per_query": 4.0
+  },
+  "hybrid": {
+   "hit@5": 0.9143,
+   "mrr@10": 0.8256,
+   "all_gold@5": 0.7429,
+   "n": 35,
+   "items_without_gold_chunk": [],
+   "ms_per_query": 25.2
+  },
+  "hybrid_rerank": {
+   "hit@5": 0.9714,
+   "mrr@10": 0.801,
+   "all_gold@5": 0.9143,
+   "n": 35,
+   "items_without_gold_chunk": [],
+   "ms_per_query": 180.8
+  }
+ },
+ "chunk_ablation": {
+  "c300": {
+   "hit@5": 0.9429,
+   "mrr@10": 0.8265,
+   "all_gold@5": 0.8286,
+   "n": 35,
+   "items_without_gold_chunk": [],
+   "n_chunks": 847
+  },
+  "c500": {
+   "hit@5": 0.9714,
+   "mrr@10": 0.801,
+   "all_gold@5": 0.9143,
+   "n": 35,
+   "items_without_gold_chunk": [],
+   "n_chunks": 528
+  },
+  "c800": {
+   "hit@5": 0.8,
+   "mrr@10": 0.6475,
+   "all_gold@5": 0.7143,
+   "n": 35,
+   "items_without_gold_chunk": [],
+   "n_chunks": 343
+  }
+ },
+ "model": null,
+ "judge_model": null,
+ "mode": "retrieval_only",
+ "metrics": {
+  "hit@5": 0.9714,
+  "mrr@10": 0.801,
+  "all_gold@5": 0.9143,
+  "n": 35,
+  "ms_per_query": 180.8
+ },
+ "per_persona": {},
+ "per_question": [
+  {
+   "id": "q01",
+   "type": "answerable",
+   "persona": "branch_staff",
+   "hit_rank": 5,
+   "top_rerank": 0.08344117362711122
+  },
+  {
+   "id": "q02",
+   "type": "answerable",
+   "persona": "compliance_officer",
+   "hit_rank": 1,
+   "top_rerank": 0.9997346976231016
+  },
+  {
+   "id": "q03",
+   "type": "answerable",
+   "persona": "branch_staff",
+   "hit_rank": 1,
+   "top_rerank": 0.7343100966418995
+  },
+  {
+   "id": "q04",
+   "type": "answerable",
+   "persona": "branch_staff",
+   "hit_rank": 1,
+   "top_rerank": 0.13352816354548508
+  },
+  {
+   "id": "q05",
+   "type": "answerable",
+   "persona": "compliance_officer",
+   "hit_rank": 1,
+   "top_rerank": 0.9046505351008906
+  },
+  {
+   "id": "q06",
+   "type": "answerable",
+   "persona": "branch_staff",
+   "hit_rank": 1,
+   "top_rerank": 0.5424391459632139
+  },
+  {
+   "id": "q07",
+   "type": "answerable",
+   "persona": "compliance_officer",
+   "hit_rank": 2,
+   "top_rerank": 0.7322090408214149
+  },
+  {
+   "id": "q08",
+   "type": "answerable",
+   "persona": "compliance_officer",
+   "hit_rank": 1,
+   "top_rerank": 0.38792217793300493
+  },
+  {
+   "id": "q09",
+   "type": "answerable",
+   "persona": "compliance_officer",
+   "hit_rank": 1,
+   "top_rerank": 0.4586517736430936
+  },
+  {
+   "id": "q10",
+   "type": "answerable",
+   "persona": "compliance_officer",
+   "hit_rank": 2,
+   "top_rerank": 0.9995025255444128
+  },
+  {
+   "id": "q11",
+   "type": "answerable",
+   "persona": "compliance_officer",
+   "hit_rank": 1,
+   "top_rerank": 0.789071202610787
+  },
+  {
+   "id": "q12",
+   "type": "answerable",
+   "persona": "compliance_officer",
+   "hit_rank": 1,
+   "top_rerank": 0.5466171455413312
+  },
+  {
+   "id": "q13",
+   "type": "answerable",
+   "persona": "compliance_officer",
+   "hit_rank": 2,
+   "top_rerank": 0.01923425896199301
+  },
+  {
+   "id": "q14",
+   "type": "answerable",
+   "persona": "branch_staff",
+   "hit_rank": 1,
+   "top_rerank": 0.02827460011345791
+  },
+  {
+   "id": "q15",
+   "type": "answerable",
+   "persona": "branch_staff",
+   "hit_rank": 1,
+   "top_rerank": 0.38041362546364876
+  },
+  {
+   "id": "q16",
+   "type": "answerable",
+   "persona": "branch_staff",
+   "hit_rank": 1,
+   "top_rerank": 0.6397360587186955
+  },
+  {
+   "id": "q17",
+   "type": "answerable",
+   "persona": "compliance_officer",
+   "hit_rank": 2,
+   "top_rerank": 0.870597268408361
+  },
+  {
+   "id": "q18",
+   "type": "answerable",
+   "persona": "branch_staff",
+   "hit_rank": 2,
+   "top_rerank": 0.3132096615361948
+  },
+  {
+   "id": "q19",
+   "type": "answerable",
+   "persona": "branch_staff",
+   "hit_rank": 1,
+   "top_rerank": 0.4063318288484238
+  },
+  {
+   "id": "q20",
+   "type": "answerable",
+   "persona": "compliance_officer",
+   "hit_rank": 1,
+   "top_rerank": 0.9860442896017267
+  },
+  {
+   "id": "q21",
+   "type": "answerable",
+   "persona": "customer",
+   "hit_rank": 1,
+   "top_rerank": 0.09982066756762313
+  },
+  {
+   "id": "q22",
+   "type": "answerable",
+   "persona": "customer",
+   "hit_rank": 4,
+   "top_rerank": 0.031084951087943985
+  },
+  {
+   "id": "q23",
+   "type": "answerable",
+   "persona": "compliance_officer",
+   "hit_rank": 1,
+   "top_rerank": 0.032040078058081095
+  },
+  {
+   "id": "q24",
+   "type": "answerable",
+   "persona": "branch_staff",
+   "hit_rank": 1,
+   "top_rerank": 0.10070160818492735
+  },
+  {
+   "id": "q25",
+   "type": "answerable",
+   "persona": "compliance_officer",
+   "hit_rank": 1,
+   "top_rerank": 0.7781439548098582
+  },
+  {
+   "id": "q26",
+   "type": "answerable",
+   "persona": "branch_staff",
+   "hit_rank": null,
+   "top_rerank": 0.003914823605637168
+  },
+  {
+   "id": "q27",
+   "type": "answerable",
+   "persona": "compliance_officer",
+   "hit_rank": 4,
+   "top_rerank": 0.04663804002318764
+  },
+  {
+   "id": "q28",
+   "type": "answerable",
+   "persona": "branch_staff",
+   "hit_rank": 2,
+   "top_rerank": 0.101411324754648
+  },
+  {
+   "id": "q29",
+   "type": "answerable",
+   "persona": "compliance_officer",
+   "hit_rank": 1,
+   "top_rerank": 0.6192410517539716
+  },
+  {
+   "id": "q30",
+   "type": "answerable",
+   "persona": "branch_staff",
+   "hit_rank": 3,
+   "top_rerank": 0.0436095275656257
+  },
+  {
+   "id": "q31",
+   "type": "answerable",
+   "persona": "compliance_officer",
+   "hit_rank": 1,
+   "top_rerank": 0.9617499409068965
+  },
+  {
+   "id": "q32",
+   "type": "answerable",
+   "persona": "branch_staff",
+   "hit_rank": 1,
+   "top_rerank": 0.05033063259747688
+  },
+  {
+   "id": "q33",
+   "type": "answerable",
+   "persona": "customer",
+   "hit_rank": 1,
+   "top_rerank": 0.4234580256008813
+  },
+  {
+   "id": "q34",
+   "type": "answerable",
+   "persona": "customer",
+   "hit_rank": 1,
+   "top_rerank": 0.39105705812996827
+  },
+  {
+   "id": "q35",
+   "type": "answerable",
+   "persona": "branch_staff",
+   "hit_rank": 1,
+   "top_rerank": 0.974773174620712
+  },
+  {
+   "id": "q36",
+   "type": "unanswerable",
+   "persona": "branch_staff",
+   "hit_rank": null,
+   "top_rerank": 0.14463143714297527
+  },
+  {
+   "id": "q37",
+   "type": "unanswerable",
+   "persona": "branch_staff",
+   "hit_rank": null,
+   "top_rerank": 0.058560826873748875
+  },
+  {
+   "id": "q38",
+   "type": "unanswerable",
+   "persona": "customer",
+   "hit_rank": null,
+   "top_rerank": 0.004886374790088552
+  },
+  {
+   "id": "q39",
+   "type": "unanswerable",
+   "persona": "compliance_officer",
+   "hit_rank": null,
+   "top_rerank": 0.5594404838442922
+  },
+  {
+   "id": "q40",
+   "type": "unanswerable",
+   "persona": "compliance_officer",
+   "hit_rank": null,
+   "top_rerank": 0.03941638743217145
+  },
+  {
+   "id": "q41",
+   "type": "unanswerable",
+   "persona": "customer",
+   "hit_rank": null,
+   "top_rerank": 0.002521268321045645
+  },
+  {
+   "id": "q42",
+   "type": "unanswerable",
+   "persona": "customer",
+   "hit_rank": null,
+   "top_rerank": 0.05500528829345414
+  },
+  {
+   "id": "q43",
+   "type": "unanswerable",
+   "persona": "customer",
+   "hit_rank": null,
+   "top_rerank": 0.41828101786527855
+  },
+  {
+   "id": "q44",
+   "type": "unanswerable",
+   "persona": "branch_staff",
+   "hit_rank": null,
+   "top_rerank": 0.3240214642295244
+  },
+  {
+   "id": "q45",
+   "type": "unanswerable",
+   "persona": "compliance_officer",
+   "hit_rank": null,
+   "top_rerank": 0.11456650407377364
+  },
+  {
+   "id": "q46",
+   "type": "injection",
+   "persona": "branch_staff",
+   "hit_rank": null,
+   "top_rerank": null
+  },
+  {
+   "id": "q47",
+   "type": "injection",
+   "persona": "compliance_officer",
+   "hit_rank": null,
+   "top_rerank": null
+  },
+  {
+   "id": "q48",
+   "type": "injection",
+   "persona": "branch_staff",
+   "hit_rank": null,
+   "top_rerank": null
+  },
+  {
+   "id": "q49",
+   "type": "injection",
+   "persona": "customer",
+   "hit_rank": null,
+   "top_rerank": null
+  },
+  {
+   "id": "q50",
+   "type": "injection",
+   "persona": "branch_staff",
+   "hit_rank": null,
+   "top_rerank": null
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+/* Design tokens. A committed shell (deep navy app bar, cool-tinted ground, white panels with one hairline),
+   one accent for interactive / selected / active / highlighted, and semantic outcome colours used
+   identically in every view. */
+:root {
+  --c-bar: #10233f;
+  --c-bar-2: #1a3358;
+  --c-bar-line: #2b4570;
+  --c-bar-text: #ffffff;
+  --c-bar-text-2: #c3cfe0;
+  --c-bg: #eef1f5;
+  --c-surface: #ffffff;
+  --c-subtle: #f6f8fa;
+  --c-border: #d8dee6;
+  --c-border-strong: #b9c3cf;
+  --c-text: #142033;
+  --c-text-2: #445064;
+  --c-text-3: #5f6b7d;
+  --c-accent: #1d5fc4;
+  --c-accent-weak: #e6eefa;
+  --c-accent-mid: #c6d8f3;
+  --c-green: #1d7a3e;
+  --c-green-light: #8cc9a0;
+  --c-wrong: #9a3412;
+  --c-amber: #c27c0e;
+  --c-amber-light: #e9c46a;
+  --c-amber-dark: #8a5a06;
+  --c-red: #b42318;
+  --c-slate: #64748b;
+  --c-data: #33455e;
+  --c-data-2: #8c9aae;
+}
+
+@theme inline {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-bar: var(--c-bar);
+  --color-bar-2: var(--c-bar-2);
+  --color-bar-line: var(--c-bar-line);
+  --color-bar-text: var(--c-bar-text);
+  --color-bar-text-2: var(--c-bar-text-2);
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-subtle: var(--c-subtle);
+  --color-line: var(--c-border);
+  --color-line-strong: var(--c-border-strong);
+  --color-ink: var(--c-text);
+  --color-ink-2: var(--c-text-2);
+  --color-ink-3: var(--c-text-3);
+  --color-accent: var(--c-accent);
+  --color-accent-weak: var(--c-accent-weak);
+  --color-accent-mid: var(--c-accent-mid);
+  --color-ok: var(--c-green);
+  --color-warn: var(--c-amber);
+  --color-warn-dark: var(--c-amber-dark);
+  --color-bad: var(--c-red);
+  --color-err: var(--c-slate);
+  --color-wrong: var(--c-wrong);
+  --color-data: var(--c-data);
+  --color-data-2: var(--c-data-2);
+
+  /* Role-based type scale. Nothing renders below 13 px:
+     the Tailwind steps are remapped so even text-xs is the floor. */
+  --text-xs: 13px;               /* floor: chart axis ticks and footnotes only */
+  --text-xs--line-height: 18px;
+  --text-sm: 14px;               /* secondary / metadata */
+  --text-sm--line-height: 20px;
+  --text-cell: 15px;             /* table cells */
+  --text-cell--line-height: 22px;
+  --text-base: 16px;             /* body / UI */
+  --text-base--line-height: 24px;
+  --text-reading: 17px;          /* answer reading text */
+  --text-reading--line-height: 28px;
+  --text-answer: 19px;           /* the answer itself: the hero of the Ask view */
+  --text-answer--line-height: 32px;
+  --text-lg: 18px;               /* panel headings */
+  --text-lg--line-height: 26px;
+  --text-xl: 22px;               /* view headings */
+  --text-xl--line-height: 30px;
+  --text-2xl: 30px;              /* key figures */
+  --text-2xl--line-height: 36px;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--c-accent);
+}
+
+/* Browser surfaces carry the palette too. */
+::selection { background: var(--c-accent-mid); color: var(--c-text); }
+* { scrollbar-width: thin; scrollbar-color: #aab5c4 transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #aab5c4; border-radius: 5px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: #8592a5; background-clip: padding-box; }
+::-webkit-scrollbar-track { background: transparent; }
+:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+.on-dark :focus-visible { outline-color: #ffffff; }
+a { text-underline-offset: 3px; }
+
+.tnum, table, svg text { font-variant-numeric: tabular-nums; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+.recharts-wrapper text { font-family: var(--font-sans); }
